@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Situacao {
+  LEVANTADA
+  NAO_LEVANTADA
+}
+
+// BV_L2 representa BV\L2 e PC_L1 representa PC\L1.
+// O Prisma não aceita a barra invertida em nomes de enum;
+// a tela converte para o formato original.
+enum Piso {
+  BV_L2
+  PC_L1
+}
+
+model Loja {
+  id             Int      @id @default(autoincrement())
+  situacao       Situacao
+  nome           String
+  etapa          Int
+
+  // LUC = categoria + complemento
+  lucCategoria   Piso
+  lucComplemento String
+
+  // Somente para NAO_LEVANTADA
+  piso           Piso?
+  motivo         String?
+
+  criadoEm       DateTime @default(now())
+  atualizadoEm   DateTime @updatedAt
+
+  // Unicidade global do LUC, valendo para as duas situações
+  @@unique([lucCategoria, lucComplemento])
+  @@index([situacao, etapa, nome])
+  @@map("lojas")
+}
+
+model Administrador {
+  id        Int      @id @default(1)
+  usuario   String   @unique
+  senhaHash String
+  criadoEm  DateTime @default(now())
+
+  @@map("administrador")
+}
