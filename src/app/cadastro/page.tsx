@@ -1,14 +1,14 @@
-import CabecalhoPagina from "../../components/CabecalhoPagina"
-import { exigirAdmin } from "@/src/server/auth/sessao";
+import CabecalhoPagina from "../../components/CabecalhoPagina";
+import { exigirAdmin } from "../../server/auth/sessao";
+import FormularioCadastro from "./FormularioCadastro";
 
 export default async function Cadastro() {
   await exigirAdmin();
+
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-8">
+    <main className="mx-auto w-full max-w-md px-4 py-8">
       <CabecalhoPagina titulo="Cadastro" subtitulo="Lojas levantadas." />
-      <p className="rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-600">
-        Em construção.
-      </p>
+      <FormularioCadastro />
     </main>
   );
 }
