@@ -25,3 +25,21 @@ export const cadastroLevantadaSchema = z.object({
 });
 
 export type DadosLevantada = z.infer<typeof cadastroLevantadaSchema>;
+
+export const consultaSchema = z.object({
+  lucCategoria: z.enum(PISOS, { error: "Selecione a categoria do LUC." }),
+  lucComplemento: z
+    .string()
+    .transform(normalizarComplemento)
+    .pipe(
+      z
+        .string()
+        .min(1, "Informe o complemento do LUC.")
+        .max(30, "Complemento muito longo."),
+    ),
+  etapa: z.coerce
+    .number({ error: "Selecione a etapa." })
+    .int("Selecione a etapa.")
+    .min(ETAPAS[0], "Selecione a etapa.")
+    .max(ETAPAS[ETAPAS.length - 1], "Selecione a etapa."),
+});
