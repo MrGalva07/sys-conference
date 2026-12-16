@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+@theme {
+  --color-grafite-950: #0d0f13;
+  --color-grafite-900: #14171c;
+  --color-grafite-800: #1b1f26;
+  --color-grafite-700: #262b34;
+  --color-grafite-600: #353b47;
+
+  --color-neon: #00c2ff;
+  --color-neon-soft: #5fd9ff;
+
+  --shadow-neon: 0 0 0 1px rgba(0, 194, 255, 0.5),
+    0 8px 30px -10px rgba(0, 194, 255, 0.45);
+}
+
+@layer base {
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 2px;
+  }
+}

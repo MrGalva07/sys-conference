@@ -17,12 +17,12 @@ export default function CabecalhoPagina({
     <header className="mb-6">
       <Link
         href={voltarHref}
-        className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-slate-600 hover:text-slate-900"
+        className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-slate-300 hover:text-neon"
       >
         <span aria-hidden="true">‹</span> {voltarTexto}
       </Link>
-      <h1 className="mt-2 text-2xl font-bold tracking-tight">{titulo}</h1>
-      {subtitulo && <p className="mt-1 text-sm text-slate-600">{subtitulo}</p>}
+      <h1 className="mt-2 text-2xl font-bold tracking-tight text-white">{titulo}</h1>
+      {subtitulo && <p className="mt-1 text-sm text-slate-300">{subtitulo}</p>}
     </header>
   );
 }

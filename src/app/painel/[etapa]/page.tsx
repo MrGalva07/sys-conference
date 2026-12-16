@@ -25,7 +25,7 @@ export default async function PainelEtapa({ params }: Props) {
       />
 
       {lojas.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-600">
+        <p className="rounded-xl border border-dashed border-grafite-600 p-6 text-sm text-slate-300">
           Nenhuma loja levantada nesta etapa ainda.
         </p>
       ) : (
@@ -35,7 +35,7 @@ export default async function PainelEtapa({ params }: Props) {
             {lojas.map((loja) => (
               <li
                 key={loja.id}
-                className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+                className="rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm"
               >
                 <p className="font-semibold">{loja.nome}</p>
                 <p className="mt-1 text-sm text-slate-600">
@@ -46,7 +46,7 @@ export default async function PainelEtapa({ params }: Props) {
           </ul>
 
           {/* Telas maiores: tabela */}
-          <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:block">
+          <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-900 shadow-sm md:block">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-100 text-slate-700">
                 <tr>
